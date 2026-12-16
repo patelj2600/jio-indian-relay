@@ -61,3 +61,19 @@ app.get("/connectivity", async (req, res) => {
     });
   }
 });
+app.get("/api.php", (req, res) => {
+  const action = req.query.action;
+
+  if (action !== "proxy") {
+    return res.status(400).json({
+      status: "error",
+      message: "Unsupported action",
+    });
+  }
+
+  res.status(501).json({
+    status: "not_configured",
+    message:
+      "Node.js relay endpoint reached successfully, but the authorized Jio integration is not configured.",
+  });
+});
