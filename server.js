@@ -38,3 +38,26 @@ app.get("/ip", async (req, res) => {
     });
   }
 });
+
+app.get("/connectivity", async (req, res) => {
+  try {
+    const response = await fetch("https://api.ipify.org?format=json");
+
+    if (!response.ok) {
+      throw new Error(`IP service returned ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    res.json({
+      status: "UP",
+      outboundIp: data.ip,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    res.status(502).json({
+      status: "DOWN",
+      message: error.message,
+    });
+  }
+});
